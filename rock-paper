@@ -1,0 +1,98 @@
+import random
+import time
+
+def display_welcome_message():
+    """Prints the game's welcome message and rules."""
+    print("\n--- Welcome to Rock, Paper, Scissors! ---")
+    print("RULES:")
+    print(" > Rock beats Scissors (r > s)")
+    print(" > Scissors beats Paper (s > p)")
+    print(" > Paper beats Rock (p > r)")
+    print("-----------------------------------------")
+    print("Enter 'q' or 'quit' to exit at any time.\n")
+
+def get_player_choice():
+    """Gets and validates the player's move."""
+    # A dictionary to map valid inputs to the canonical choice.
+    valid_inputs = {
+        "r": "rock", "rock": "rock",
+        "p": "paper", "paper": "paper",
+        "s": "scissors", "scissors": "scissors",
+    }
+    
+    while True:
+        user_input = input("Enter your choice (r/p/s): ").lower().strip()
+        if user_input in ["q", "quit"]:
+            return "quit"
+        if user_input in valid_inputs:
+            return valid_inputs[user_input]
+        
+        print("Invalid input. Please choose 'r', 'p', or 's'.")
+
+def get_computer_choice():
+    """Returns a random choice for the computer."""
+    return random.choice(["rock", "paper", "scissors"])
+
+def determine_winner(player_choice, computer_choice):
+    """
+    Determines the winner based on the game's rules.
+    Returns 'player', 'computer', or 'tie'.
+    """
+    if player_choice == computer_choice:
+        return "tie"
+
+    # Dictionary defining what each choice defeats.
+    rules = {
+        "rock": "scissors",
+        "paper": "rock",
+        "scissors": "paper"
+    }
+
+    if rules[player_choice] == computer_choice:
+        return "player"
+    
+    return "computer"
+
+def play_game():
+    """Main function to run the game loop."""
+    display_welcome_message()
+    scores = {"player": 0, "computer": 0, "tie": 0}
+
+    while True:
+        # Get moves
+        player_move = get_player_choice()
+        if player_move == "quit":
+            break
+        
+        computer_move = get_computer_choice()
+
+        print(f"\nYour move:      {player_move.capitalize()}")
+        print("Computer is thinking...")
+        time.sleep(0.5) # Adds a little suspense
+        print(f"Computer's move:  {computer_move.capitalize()}")
+
+        # Determine and announce winner
+        winner = determine_winner(player_move, computer_move)
+        
+        if winner == "player":
+            print("🏆 You win this round!")
+            scores["player"] += 1
+        elif winner == "computer":
+            print("🖥️ The computer wins this round.")
+            scores["computer"] += 1
+        else:
+            print("⚖️ It's a tie!")
+            scores["tie"] += 1
+        
+        # Display score
+        print(f"SCORE: Player: {scores['player']} | Computer: {scores['computer']} | Ties: {scores['tie']}\n")
+        print("-----------------------------------------")
+
+    print("\nThanks for playing! Final Scoreboard:")
+    print(f"Player Wins:  {scores['player']}")
+    print(f"Computer Wins: {scores['computer']}")
+    print(f"Ties:         {scores['tie']}")
+    print("Game over. 👋")
+
+if __name__ == "__main__":
+    play_game()
